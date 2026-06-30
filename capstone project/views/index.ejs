@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Crypto Price Checker</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Crypto Price Checker 💰</h1>
+        <p>Select a cryptocurrency and fiat currency to see the current price.</p>
+
+        <form action="/price" method="POST" class="price-form">
+            <label>
+                Coin:
+                <select name="symbol">
+                    <% coins.forEach(c => { %>
+                        <option value="<%= c %>"><%= c %></option>
+                    <% }) %>
+                </select>
+            </label>
+
+            <label>
+                Currency:
+                <select name="fiat">
+                    <% fiats.forEach(f => { %>
+                        <option value="<%= f %>"><%= f %></option>
+                    <% }) %>
+                </select>
+            </label>
+
+            <button type="submit">Check Price</button>
+        </form>
+
+        <% if (error) { %>
+            <div class="error"><%= error %></div>
+        <% } %>
+
+        <% if (result) { %>
+            <div class="card">
+                <h2><%= result.name %> (<%= result.symbol %>)</h2>
+                <p>
+                    Current price:
+                    <strong><%= result.price.toFixed(2) %> <%= result.fiat %></strong>
+                </p>
+                <p>
+                    24h change:
+                    <span class="<%= result.percentChange24h >= 0 ? 'up' : 'down' %>">
+                        <%= result.percentChange24h.toFixed(2) %>%
+                    </span>
+                </p>
+                <p>Market cap: <%= Math.round(result.marketCap).toLocaleString() %> <%= result.fiat %></p>
+                <p>24h volume: <%= Math.round(result.volume24h).toLocaleString() %> <%= result.fiat %></p>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
